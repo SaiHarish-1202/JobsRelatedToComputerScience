@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobsRelatedToComputerScience</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #16161f;
+      --surface: #1c1c28;
+      --border: #2a2a3e;
+      --accent: #6c63ff;
+      --accent2: #ff6584;
+      --accent3: #43e97b;
+      --accent4: #f7971e;
+      --accent5: #0ea5e9;
+      --text: #f0f0ff;
+      --muted: #888899;
+      --card-glow: rgba(108,99,255,0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: screen;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+      opacity: 0.5;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ─────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo span { color: var(--accent2); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; color: var(--muted);
+      text-decoration: none; letter-spacing: 0.04em;
+      font-family: 'Space Mono', monospace;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-qr-btn {
+      background: var(--accent); color: #fff;
+      border: none; padding: 8px 20px;
+      border-radius: 4px; font-size: 12px;
+      font-family: 'Space Mono', monospace;
+      cursor: none; transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.04em;
+    }
+    .nav-qr-btn:hover { background: #7c74ff; transform: translateY(-1px); }
+
+    /* ── HERO ───────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 120px 48px 80px;
+      position: relative; z-index: 1;
+      overflow: hidden;
+    }
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; letter-spacing: 0.18em;
+      color: var(--accent3);
+      text-transform: uppercase;
+      border: 1px solid rgba(67,233,123,0.25);
+      padding: 5px 12px; border-radius: 2px;
+      margin-bottom: 32px;
+      display: inline-block;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(52px, 8vw, 110px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-title .line1 { display: block; color: var(--text); }
+    .hero-title .line2 { display: block; color: transparent;
+      -webkit-text-stroke: 1.5px var(--accent); }
+    .hero-title .line3 { display: block; color: var(--accent); }
+
+    .hero-desc {
+      font-size: 17px; color: var(--muted); max-width: 520px;
+      line-height: 1.75; margin-bottom: 44px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      border: none; padding: 14px 32px;
+      font-size: 14px; font-family: 'Space Mono', monospace;
+      border-radius: 4px; cursor: none;
+      transition: all 0.2s; letter-spacing: 0.04em;
+    }
+    .btn-primary:hover { background: #7c74ff; transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(108,99,255,0.4); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); padding: 14px 32px;
+      font-size: 14px; font-family: 'Space Mono', monospace;
+      border-radius: 4px; cursor: none;
+      transition: all 0.2s; letter-spacing: 0.04em;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: absolute; right: 48px; bottom: 80px;
+      display: flex; flex-direction: column; gap: 24px;
+      animation: fadeLeft 0.8s 0.4s ease both;
+    }
+    .stat { text-align: right; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 38px; font-weight: 800;
+      color: var(--accent); line-height: 1;
+    }
+    .stat-label {
+      font-size: 11px; color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ── SECTION COMMON ─────────────── */
+    section { position: relative; z-index: 1; padding: 100px 48px; }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; letter-spacing: 0.18em;
+      color: var(--accent); text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800; line-height: 1.1;
+      margin-bottom: 20px; letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 16px;
+      line-height: 1.7; max-width: 600px;
+      margin-bottom: 60px;
+    }
+
+    /* ── INTRO SECTION ──────────────── */
+    #intro {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .intro-text p { color: var(--muted); line-height: 1.8; font-size: 15px; margin-bottom: 16px; }
+    .intro-text p strong { color: var(--text); }
+    .intro-highlights {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .highlight-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--surface);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .highlight-item:hover { border-color: var(--accent); transform: translateX(4px); }
+    .highlight-icon {
+      font-size: 24px; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg3);
+    }
+    .highlight-info h4 {
+      font-family: 'Syne', sans-serif; font-size: 15px;
+      font-weight: 700; margin-bottom: 4px;
+    }
+    .highlight-info p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    /* ── JOBS GRID ──────────────────── */
+    #jobs { background: var(--bg); }
+    .jobs-filter {
+      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 8px 20px; border-radius: 100px;
+      border: 1px solid var(--border);
+      background: transparent; color: var(--muted);
+      font-size: 12px; font-family: 'Space Mono', monospace;
+      cursor: none; transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent); border-color: var(--accent);
+      color: #fff;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      cursor: none;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .job-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--card-accent, var(--accent));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .job-card:hover::before { transform: scaleX(1); }
+    .job-card:hover {
+      border-color: var(--card-accent, var(--accent));
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--card-glow);
+    }
+    .job-card-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .job-icon {
+      font-size: 28px; width: 52px; height: 52px;
+      background: var(--bg3); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .job-badge {
+      font-size: 10px; font-family: 'Space Mono', monospace;
+      padding: 4px 10px; border-radius: 100px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .badge-hot { background: rgba(255,101,132,0.15); color: var(--accent2); border: 1px solid rgba(255,101,132,0.3); }
+    .badge-boom { background: rgba(67,233,123,0.15); color: var(--accent3); border: 1px solid rgba(67,233,123,0.3); }
+    .badge-stable { background: rgba(14,165,233,0.15); color: var(--accent5); border: 1px solid rgba(14,165,233,0.3); }
+    .badge-new { background: rgba(247,151,30,0.15); color: var(--accent4); border: 1px solid rgba(247,151,30,0.3); }
+
+    .job-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .job-desc {
+      font-size: 13px; color: var(--muted);
+      line-height: 1.7; margin-bottom: 20px;
+    }
+    .job-skills {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;
+    }
+    .skill-tag {
+      font-size: 11px; font-family: 'Space Mono', monospace;
+      padding: 3px 10px; border-radius: 4px;
+      background: var(--bg3); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .job-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .job-salary { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; }
+    .job-demand { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+    /* ── PATHWAY ────────────────────── */
+    #pathway {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline {
+      position: relative; padding-left: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 12px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 44px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .timeline-dot {
+      position: absolute; left: -34px; top: 4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg2);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .timeline-year {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; color: var(--accent);
+      letter-spacing: 0.1em; margin-bottom: 8px;
+    }
+    .timeline-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px; font-weight: 700; margin-bottom: 8px;
+    }
+    .timeline-desc {
+      font-size: 14px; color: var(--muted); line-height: 1.7;
+      max-width: 600px;
+    }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .timeline-tag {
+      font-size: 11px; padding: 3px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--muted); font-family: 'Space Mono', monospace;
+    }
+
+    /* ── COMPANIES ──────────────────── */
+    #companies { background: var(--bg); }
+    .companies-ticker {
+      overflow: hidden; margin-bottom: 60px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .ticker-track {
+      display: flex; gap: 60px; width: max-content;
+      animation: ticker 25s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700;
+      color: var(--muted); white-space: nowrap;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .ticker-item::after {
+      content: '·'; color: var(--accent);
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .companies-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .company-group {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .company-group:hover { border-color: var(--accent); }
+    .company-group h3 {
+      font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+      margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .company-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .company-list li {
+      font-size: 13px; color: var(--muted);
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: 6px;
+      background: var(--bg3); transition: background 0.2s;
+    }
+    .company-list li:hover { background: var(--border); color: var(--text); }
+    .company-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── SALARY ─────────────────────── */
+    #salary {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .salary-bars { display: flex; flex-direction: column; gap: 28px; }
+    .salary-row { display: flex; align-items: center; gap: 20px; }
+    .salary-label {
+      font-family: 'Space Mono', monospace; font-size: 12px;
+      color: var(--muted); width: 200px; flex-shrink: 0;
+      letter-spacing: 0.04em;
+    }
+    .salary-bar-wrap {
+      flex: 1; height: 36px; background: var(--bg3);
+      border-radius: 4px; overflow: hidden; position: relative;
+      border: 1px solid var(--border);
+    }
+    .salary-bar {
+      height: 100%; border-radius: 4px;
+      display: flex; align-items: center; justify-content: flex-end;
+      padding-right: 12px;
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+      animation: growBar 1.2s ease both;
+    }
+    @keyframes growBar {
+      from { width: 0 !important; }
+    }
+
+    /* ── AI PROMPT ──────────────────── */
+    #ai-prompt {
+      background: var(--bg);
+    }
+    .prompt-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 40px;
+      max-width: 780px;
+    }
+    .prompt-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .prompt-dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+    .prompt-title { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted); }
+    .prompt-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px; color: var(--accent3);
+      line-height: 1.8;
+      border-left: 3px solid var(--accent);
+      padding-left: 20px; margin-bottom: 24px;
+    }
+    .prompt-result {
+      font-size: 14px; color: var(--muted); line-height: 1.8;
+      padding: 20px; background: var(--bg3); border-radius: 8px;
+    }
+    .copy-prompt-btn {
+      margin-top: 16px;
+      background: transparent; color: var(--accent);
+      border: 1px solid var(--accent); padding: 10px 24px;
+      border-radius: 4px; font-family: 'Space Mono', monospace;
+      font-size: 12px; cursor: none; transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .copy-prompt-btn:hover { background: var(--accent); color: #fff; }
+
+    /* ── QR SECTION ─────────────────── */
+    #qr-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+    .qr-container {
+      display: flex; gap: 80px; align-items: center; flex-wrap: wrap;
+    }
+    .qr-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 16px; min-width: 280px;
+    }
+    #qrcode canvas, #qrcode img {
+      border-radius: 8px;
+    }
+    .qr-label {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      color: var(--muted); text-align: center;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .qr-url-input {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 6px; padding: 10px 16px;
+      font-family: 'Space Mono', monospace; font-size: 12px;
+      color: var(--text); width: 100%; outline: none;
+      transition: border-color 0.2s;
+    }
+    .qr-url-input:focus { border-color: var(--accent); }
+    .generate-btn {
+      background: var(--accent); color: #fff;
+      border: none; padding: 10px 28px;
+      border-radius: 6px; font-family: 'Space Mono', monospace;
+      font-size: 12px; cursor: none; transition: all 0.2s; width: 100%;
+    }
+    .generate-btn:hover { background: #7c74ff; }
+    .qr-info { flex: 1; min-width: 280px; }
+    .qr-info h3 {
+      font-family: 'Syne', sans-serif; font-size: 28px;
+      font-weight: 800; margin-bottom: 16px;
+    }
+    .qr-info p { color: var(--muted); font-size: 15px; line-height: 1.75; margin-bottom: 20px; }
+    .qr-steps { display: flex; flex-direction: column; gap: 12px; }
+    .qr-step {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 16px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .qr-step p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    /* ── FOOTER ─────────────────────── */
+    footer {
+      position: relative; z-index: 1;
+      padding: 40px 48px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      font-family: 'Space Mono', monospace; font-size: 13px;
+      color: var(--accent); letter-spacing: 0.05em;
+    }
+    .footer-info {
+      font-size: 12px; color: var(--muted);
+      font-family: 'Space Mono', monospace; text-align: center;
+    }
+
+    /* ── MODAL ──────────────────────── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85); z-index: 200;
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 40px; max-width: 560px; width: 90%;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 20px;
+      background: none; border: none; color: var(--muted);
+      font-size: 22px; cursor: none;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal h2 {
+      font-family: 'Syne', sans-serif; font-size: 24px;
+      font-weight: 800; margin-bottom: 8px;
+    }
+    .modal-role { font-size: 12px; color: var(--accent); font-family: 'Space Mono', monospace; margin-bottom: 20px; }
+    .modal-body { font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .modal-salary {
+      margin-top: 20px; padding: 16px; background: var(--bg3);
+      border-radius: 8px; border: 1px solid var(--border);
+      font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800;
+      color: var(--accent3);
+    }
+    .modal-salary small { font-size: 12px; color: var(--muted); font-family: 'Space Mono', monospace; display: block; margin-top: 2px; }
+    .modal-skills-full { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+
+    /* ── ANIMATIONS ─────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ─────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      #hero { padding: 100px 20px 60px; }
+      .hero-stats { display: none; }
+      section { padding: 60px 20px; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .companies-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; padding: 24px 20px; }
+      .qr-container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Jobs<span>CS</span>.in</div>
+  <ul class="nav-links">
+    <li><a href="#intro">About</a></li>
+    <li><a href="#jobs">Careers</a></li>
+    <li><a href="#pathway">Pathway</a></li>
+    <li><a href="#companies">Companies</a></li>
+    <li><a href="#salary">Salary</a></li>
+    <li><a href="#ai-prompt">AI Prompt</a></li>
+  </ul>
+  <button class="nav-qr-btn" onclick="document.getElementById('qr-section').scrollIntoView({behavior:'smooth'})">
+    📲 Get QR
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Class 11 Computer Science — India</div>
+  <h1 class="hero-title">
+    <span class="line1">Your Future</span>
+    <span class="line2">In Computer</span>
+    <span class="line3">Science.</span>
+  </h1>
+  <p class="hero-desc">
+    Discover every career path available after choosing CS in Class 11.
+    From software development to AI research — your options are limitless.
+  </p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Explore Careers →</button>
+    <button class="btn-outline" onclick="document.getElementById('pathway').scrollIntoView({behavior:'smooth'})">View Roadmap</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">5M+</div>
+      <div class="stat-label">IT Jobs in India</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">15%</div>
+      <div class="stat-label">Annual Growth</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">₹8%</div>
+      <div class="stat-label">GDP Contribution</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-grid reveal">
+    <div class="intro-text">
+      <div class="section-label">Introduction</div>
+      <h2 class="section-title">Why CS is<br/>Your Best Bet</h2>
+      <p>India is one of the world's largest technology hubs. Choosing <strong>Computer Science in Class 11</strong> is not just a subject choice — it is the first step toward one of the most powerful, high-paying, and fulfilling careers of the 21st century.</p>
+      <p>From Bengaluru startups to global giants like <strong>Google, Microsoft, and Amazon</strong> — every company in the world now needs CS professionals. The IT sector employs over <strong>5 million people</strong> in India and is growing by 15% every year.</p>
+      <p>Whether you love solving puzzles, designing apps, securing systems, or building AI — there is a CS career made for you.</p>
+    </div>
+    <div class="intro-highlights">
+      <div class="highlight-item">
+        <div class="highlight-icon">💰</div>
+        <div class="highlight-info">
+          <h4>Highest Paying Field</h4>
+          <p>CS graduates earn among the highest salaries in India, starting ₹3–8 LPA up to ₹1 Crore+ at top companies.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🌍</div>
+        <div class="highlight-info">
+          <h4>Work Anywhere in the World</h4>
+          <p>CS skills are universally valued. You can work remotely for foreign companies or move abroad easily.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🚀</div>
+        <div class="highlight-info">
+          <h4>Build Your Own Startup</h4>
+          <p>Many of India's top unicorn founders — Flipkart, Zepto, Razorpay — are CS graduates or self-taught developers.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🤖</div>
+        <div class="highlight-info">
+          <h4>AI is the Future</h4>
+          <p>Artificial Intelligence, Data Science, and Machine Learning are creating millions of new jobs every year globally.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs">
+  <div class="section-label reveal">Career Paths</div>
+  <h2 class="section-title reveal">8 Major Jobs You<br/>Can Choose</h2>
+  <p class="section-sub reveal">Click on any career card to learn more about it. These are the top jobs available to CS graduates in India.</p>
+
+  <div class="jobs-filter reveal">
+    <button class="filter-btn active" onclick="filterJobs('all', this)">All</button>
+    <button class="filter-btn" onclick="filterJobs('hot', this)">🔥 Hot</button>
+    <button class="filter-btn" onclick="filterJobs('boom', this)">📈 Booming</button>
+    <button class="filter-btn" onclick="filterJobs('stable', this)">🛡 Stable</button>
+    <button class="filter-btn" onclick="filterJobs('new', this)">✨ New Age</button>
+  </div>
+
+  <div class="jobs-grid" id="jobs-grid">
+
+    <div class="job-card reveal" data-tag="hot" style="--card-accent:#6c63ff" onclick="openModal('software')">
+      <div class="job-card-header">
+        <div class="job-icon">💻</div>
+        <span class="job-badge badge-hot">🔥 Most Popular</span>
+      </div>
+      <h3 class="job-title">Software Developer</h3>
+      <p class="job-desc">Build apps, websites, and systems. The most in-demand job in India's IT sector. Frontend, backend, full-stack, or mobile — you choose your specialty.</p>
+      <div class="job-skills">
+        <span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Java</span><span class="skill-tag">React</span><span class="skill-tag">SQL</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-salary" style="color:#6c63ff">₹4 – 25 LPA</span>
+        <span class="job-demand">600K+ openings/yr</span>
+      </div>
+    </div>
+
+    <div class="job-card reveal" data-tag="boom" style="--card-accent:#43e97b; --card-glow:rgba(67,233,123,0.12)" onclick="openModal('data')">
+      <div class="job-card-header">
+        <div class="job-icon">📊</div>
+        <span class="job-badge badge-boom">📈 Booming</span>
+      </div>
+      <h3 class="job-title">Data Scientist / AI Engineer</h3>
+      <p class="job-desc">Analyse data, build machine learning models, and develop AI systems. The fastest-growing and highest-paying field in technology globally.</p>
+      <div class="job-skills">
+        <span class="skill-tag">Python</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Statistics</span><span class="skill-tag">ML</span><span class="skill-tag">SQL</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-salary" style="color:#43e97b">₹8 – 35 LPA</span>
+        <span class="job-demand">Fastest growing</span>
+      </div>
+    </div>
+
+    <div class="job-card reveal" data-tag="boom" style="--card-accent:#ff6584; --card-glow:rgba(255,101,132,0.12)" onclick="openModal('cyber')">
+      <div class="job-card-header">
+        <div class="job-icon">🛡️</div>
+        <span class="job-badge badge-hot">🔥 Critical Demand</span>
+      </div>
+      <h3 class="job-title">Cybersecurity Expert</h3>
+      <p class="job-desc">Protect systems, networks, and data from hackers. India faces over 3 million cyberattacks per day — ethical hackers are urgently needed everywhere.</p>
+      <div class="job-skills">
+        <span class="skill-tag">Networking</span><span class="skill-tag">Linux</span><span class="skill-tag">Kali Linux</span><span class="skill-tag">Python</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-salary" style="color:#ff6584">₹5 – 25 LPA</span>
+        <span class="job-demand">3M attacks/day in India</span>
+      </div>
+    </div>
+
+    <div class="job-card reveal" data-tag="stable" style="--card-accent:#0ea5e9; --card-glow:rgba(14,165,233,0.12)" onclick="openModal('cloud')">
+      <div class="job-card-header">
+        <div class="job-icon">☁️</div>
+        <span class="job-badge badge-stable">🛡 High Demand</span>
+      </div>
+      <h3 class="job-title">Cloud & DevOps Engineer</h3>
+      <p class="job-desc">Manage cloud infrastructure on AWS, GCP, and Azure. DevOps engineers ensure software is deployed reliably and at scale across millions of users.</p>
+      <div class="job-skills">
+        <span class="skill-tag">AWS</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">Linux</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-salary" style="color:#0ea5e9">₹6 – 30 LPA</span>
+        <span class="job-demand">Cloud skills = visa to world</span>
+      </div>
+    </div>
+
+    <div class="job-card reveal" data-tag="new" style="--card-accent:#f7971e; --card-glow:rgba(247,151,30,0.12)" onclick="openModal('game')">
+      <div class="job-card-header">
+        <div class="job-icon">🎮</div>
+        <span class="job-badge badge-new">✨ New Age</span>
+      </div>
+      <h3 class="job-title">Game Developer / AR & VR</h3>
+      <p class="job-desc">Build video games, augmented reality apps, and virtual reality worlds. India's gaming industry is growing at 28% per year with millions of mobile gamers.</p>
+      <div class="job-skills">
+        <span class="skill-tag">Unity</span><span class="skill-tag">C#</span><span class="skill-tag">Unreal</span><span class="skill-tag">3D Modelling</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-salary" style="color:#f7971e">₹3 – 18 LPA</span>
+        <span class="job-demand">India gaming ₹23,000 Cr mkt</span>
+      </div>
+    </div>
+
+    <div class="job-card reveal" data-tag="hot" style="--card-accent:#a78bfa; --card-glow:rgba(167,139,250,0.12)" onclick="openModal('uiux')">
+      <div class="job-card-header">
+        <div class="job-icon">🎨</div>
+        <span class="job-badge badge-hot">🔥 Creative + Tech</span>
+      </div>
+      <h3 class="job-title">UI/UX Designer</h3>
+      <p class="job-desc">Design beautiful, easy-to-use apps and websites. UI/UX is where creativity meets computer science — perfect for students who love both art and technology.</p>
+      <div class="job-skills">
+        <span class="skill-tag">Figma</span><span class="skill-tag">Adobe XD</span><span class="skill-tag">CSS</span><span class="skill-tag">User Research</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-salary" style="color:#a78bfa">₹4 – 22 LPA</span>
+        <span class="job-demand">All tech companies hire</span>
+      </div>
+    </div>
+
+    <div class="job-card reveal" data-tag="boom" style="--card-accent:#34d399; --card-glow:rgba(52,211,153,0.12)" onclick="openModal('blockchain')">
+      <div class="job-card-header">
+        <div class="job-icon">⛓️</div>
+        <span class="job-badge badge-boom">📈 Future Tech</span>
+      </div>
+      <h3 class="job-title">Blockchain Developer</h3>
+      <p class="job-desc">Build decentralised applications, smart contracts, and cryptocurrency platforms. Blockchain is used in banking, supply chain, and digital identity — a rapidly emerging field.</p>
+      <div class="job-skills">
+        <span class="skill-tag">Solidity</span><span class="skill-tag">Web3.js</span><span class="skill-tag">Ethereum</span><span class="skill-tag">Cryptography</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-salary" style="color:#34d399">₹8 – 40 LPA</span>
+        <span class="job-demand">Niche but very high pay</span>
+      </div>
+    </div>
+
+    <div class="job-card reveal" data-tag="stable" style="--card-accent:#60a5fa; --card-glow:rgba(96,165,250,0.12)" onclick="openModal('database')">
+      <div class="job-card-header">
+        <div class="job-icon">🗄️</div>
+        <span class="job-badge badge-stable">🛡 Always in Demand</span>
+      </div>
+      <h3 class="job-title">Database Administrator / DBA</h3>
+      <p class="job-desc">Design, manage, and optimise databases that store critical data for organisations. Every company — from banks to hospitals to e-commerce — needs DBAs.</p>
+      <div class="job-skills">
+        <span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Oracle</span>
+      </div>
+      <div class="job-meta">
+        <span class="job-salary" style="color:#60a5fa">₹4 – 20 LPA</span>
+        <span class="job-demand">Every company needs one</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PATHWAY -->
+<section id="pathway">
+  <div class="section-label reveal">Roadmap</div>
+  <h2 class="section-title reveal">Your Journey from<br/>Class 11 to Dream Job</h2>
+  <p class="section-sub reveal">A step-by-step career roadmap for a CS student in India.</p>
+
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#6c63ff"></div>
+      <div class="timeline-year">NOW • Class 11 & 12</div>
+      <h3 class="timeline-title">Build Your Foundation</h3>
+      <p class="timeline-desc">Study Computer Science, Maths, and Physics. Learn your first programming language (Python is best). Understand basic algorithms and practice on platforms like Code.org and HackerRank.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Python Basics</span>
+        <span class="timeline-tag">HTML/CSS</span>
+        <span class="timeline-tag">Logic Building</span>
+        <span class="timeline-tag">CBSE Board Exams</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#ff6584"></div>
+      <div class="timeline-year">AFTER CLASS 12 • Age 17–18</div>
+      <h3 class="timeline-title">Crack Entrance Exams</h3>
+      <p class="timeline-desc">Appear for JEE Main/Advanced for IIT/NIT, CUET for central universities, BITSAT for BITS Pilani, or state-level CETs. Target B.Tech CS, BCA, or B.Sc CS programs.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">JEE Main/Advanced</span>
+        <span class="timeline-tag">CUET</span>
+        <span class="timeline-tag">BITSAT</span>
+        <span class="timeline-tag">State CETs</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#43e97b"></div>
+      <div class="timeline-year">COLLEGE • Age 18–22</div>
+      <h3 class="timeline-title">Skill Up & Build Projects</h3>
+      <p class="timeline-desc">Don't just study for marks. Build real projects on GitHub, participate in hackathons, do internships, get certifications from AWS/Google/Microsoft, and contribute to open source.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Internships</span>
+        <span class="timeline-tag">GitHub Portfolio</span>
+        <span class="timeline-tag">DSA + LeetCode</span>
+        <span class="timeline-tag">Hackathons</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#f7971e"></div>
+      <div class="timeline-year">FIRST JOB • Age 22–24</div>
+      <h3 class="timeline-title">Land Your First Role</h3>
+      <p class="timeline-desc">Apply to TCS, Infosys, Wipro for stable careers, or startups for faster growth. Prepare for technical interviews with Data Structures & Algorithms. Target ₹3–8 LPA as a fresher.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">₹3–8 LPA Fresher</span>
+        <span class="timeline-tag">Service Companies</span>
+        <span class="timeline-tag">Startups</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#0ea5e9"></div>
+      <div class="timeline-year">MID CAREER • Age 25–30</div>
+      <h3 class="timeline-title">Specialise & Scale</h3>
+      <p class="timeline-desc">Switch to product companies (Flipkart, Zomato, Razorpay), move into a specialisation (AI, Cloud, Security), or start your own startup. Salaries jump to ₹15–40 LPA.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">₹15–40 LPA</span>
+        <span class="timeline-tag">Product Companies</span>
+        <span class="timeline-tag">Specialisation</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#a78bfa"></div>
+      <div class="timeline-year">SENIOR LEVEL • Age 30+</div>
+      <h3 class="timeline-title">Lead, Architect, or Found</h3>
+      <p class="timeline-desc">Become a Tech Lead, Principal Engineer, or CTO. Top engineers at Google/Microsoft India earn ₹60 Lakh to ₹1.5 Crore. Many start successful startups or move abroad.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">₹40 Lakh – ₹1.5 Cr</span>
+        <span class="timeline-tag">Tech Lead / CTO</span>
+        <span class="timeline-tag">Global Opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies">
+  <div class="section-label reveal">Top Employers</div>
+  <h2 class="section-title reveal">Companies That<br/>Will Hire You</h2>
+
+  <div class="companies-ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Google</span>
+      <span class="ticker-item">Microsoft</span>
+      <span class="ticker-item">Amazon</span>
+      <span class="ticker-item">TCS</span>
+      <span class="ticker-item">Infosys</span>
+      <span class="ticker-item">Wipro</span>
+      <span class="ticker-item">Flipkart</span>
+      <span class="ticker-item">Zomato</span>
+      <span class="ticker-item">Razorpay</span>
+      <span class="ticker-item">Freshworks</span>
+      <span class="ticker-item">Zoho</span>
+      <span class="ticker-item">Meta</span>
+      <span class="ticker-item">IBM</span>
+      <span class="ticker-item">Cisco</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Google</span>
+      <span class="ticker-item">Microsoft</span>
+      <span class="ticker-item">Amazon</span>
+      <span class="ticker-item">TCS</span>
+      <span class="ticker-item">Infosys</span>
+      <span class="ticker-item">Wipro</span>
+      <span class="ticker-item">Flipkart</span>
+      <span class="ticker-item">Zomato</span>
+      <span class="ticker-item">Razorpay</span>
+      <span class="ticker-item">Freshworks</span>
+      <span class="ticker-item">Zoho</span>
+      <span class="ticker-item">Meta</span>
+      <span class="ticker-item">IBM</span>
+      <span class="ticker-item">Cisco</span>
+    </div>
+  </div>
+
+  <div class="companies-grid reveal">
+    <div class="company-group">
+      <h3>🇮🇳 Indian IT Giants</h3>
+      <ul class="company-list">
+        <li><span class="company-dot" style="background:#0ea5e9"></span> TCS — 600,000+ employees</li>
+        <li><span class="company-dot" style="background:#6c63ff"></span> Infosys — Global consulting</li>
+        <li><span class="company-dot" style="background:#43e97b"></span> Wipro — Cloud & IT services</li>
+        <li><span class="company-dot" style="background:#ff6584"></span> HCL Technologies</li>
+        <li><span class="company-dot" style="background:#f7971e"></span> Tech Mahindra</li>
+      </ul>
+    </div>
+    <div class="company-group">
+      <h3>🌍 Global Tech Giants</h3>
+      <ul class="company-list">
+        <li><span class="company-dot" style="background:#4285F4"></span> Google India — Bengaluru/Hyd</li>
+        <li><span class="company-dot" style="background:#0078D4"></span> Microsoft — Hyderabad HQ</li>
+        <li><span class="company-dot" style="background:#FF9900"></span> Amazon India — AWS</li>
+        <li><span class="company-dot" style="background:#0866FF"></span> Meta — WhatsApp/Instagram</li>
+        <li><span class="company-dot" style="background:#1C9ADE"></span> Samsung R&D India</li>
+      </ul>
+    </div>
+    <div class="company-group">
+      <h3>🚀 Indian Unicorns & Startups</h3>
+      <ul class="company-list">
+        <li><span class="company-dot" style="background:#F9A825"></span> Flipkart — E-commerce giant</li>
+        <li><span class="company-dot" style="background:#E23744"></span> Zomato — Food delivery tech</li>
+        <li><span class="company-dot" style="background:#2DA44E"></span> Razorpay — Fintech leader</li>
+        <li><span class="company-dot" style="background:#00C8FF"></span> CRED, Zepto, PhonePe</li>
+        <li><span class="company-dot" style="background:#FD7722"></span> Zoho / Freshworks (Chennai)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SALARY -->
+<section id="salary">
+  <div class="section-label reveal">Salary Guide</div>
+  <h2 class="section-title reveal">How Much Will<br/>You Earn?</h2>
+  <p class="section-sub reveal">Salary ranges for CS professionals in India by experience level.</p>
+
+  <div class="salary-bars reveal">
+    <div class="salary-row">
+      <div class="salary-label">Fresher (0–2 yrs)</div>
+      <div class="salary-bar-wrap">
+        <div class="salary-bar" style="width:25%; background:linear-gradient(90deg,#6c63ff,#a78bfa)">₹3–8 LPA</div>
+      </div>
+    </div>
+    <div class="salary-row">
+      <div class="salary-label">Mid Level (2–5 yrs)</div>
+      <div class="salary-bar-wrap">
+        <div class="salary-bar" style="width:45%; background:linear-gradient(90deg,#6c63ff,#43e97b)">₹8–20 LPA</div>
+      </div>
+    </div>
+    <div class="salary-row">
+      <div class="salary-label">Senior (5–10 yrs)</div>
+      <div class="salary-bar-wrap">
+        <div class="salary-bar" style="width:62%; background:linear-gradient(90deg,#43e97b,#0ea5e9)">₹20–40 LPA</div>
+      </div>
+    </div>
+    <div class="salary-row">
+      <div class="salary-label">Principal / Lead</div>
+      <div class="salary-bar-wrap">
+        <div class="salary-bar" style="width:75%; background:linear-gradient(90deg,#0ea5e9,#f7971e)">₹40–80 LPA</div>
+      </div>
+    </div>
+    <div class="salary-row">
+      <div class="salary-label">Google / Meta / MS</div>
+      <div class="salary-bar-wrap">
+        <div class="salary-bar" style="width:100%; background:linear-gradient(90deg,#f7971e,#ff6584)">₹60L – ₹1.5 Cr+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI PROMPT -->
+<section id="ai-prompt">
+  <div class="section-label reveal">AI Integration</div>
+  <h2 class="section-title reveal">The AI Prompt<br/>That Built This</h2>
+  <p class="section-sub reveal">This project used Artificial Intelligence to research and structure the information. Here is the exact prompt used:</p>
+
+  <div class="prompt-box reveal">
+    <div class="prompt-header">
+      <div class="prompt-dots">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <span class="prompt-title">AI Prompt — Claude / ChatGPT</span>
+    </div>
+    <div class="prompt-text">
+      "I am a Class 11 student in India who has chosen Computer Science. List all the major career paths I can take after completing my education. For each career, include: the job role name, skills required, average salary in India, and which companies hire for this role. Format it as a simple table."
+    </div>
+    <div class="prompt-result">
+      <strong style="color:#43e97b">AI Response Sample:</strong><br/><br/>
+      The AI provided a detailed table with 8+ career paths including Software Developer, Data Scientist, Cybersecurity Expert, Cloud Engineer, Game Developer, UI/UX Designer, Blockchain Developer, and Database Administrator — each with salary, skills, and top recruiters. All information on this website was verified and expanded from the AI's output.
+    </div>
+    <button class="copy-prompt-btn" onclick="copyPrompt()">📋 Copy This Prompt</button>
+  </div>
+</section>
+
+<!-- QR SECTION -->
+<section id="qr-section">
+  <div class="section-label reveal">Scan & Share</div>
+  <h2 class="section-title reveal">Get The QR Code<br/>For This Website</h2>
+
+  <div class="qr-container reveal">
+    <div class="qr-box">
+      <div id="qrcode"></div>
+      <div class="qr-label">Scan to open website</div>
+      <input class="qr-url-input" id="qr-url-input" type="text" placeholder="Enter website URL..." value="" />
+      <button class="generate-btn" onclick="generateQR()">⚡ Generate QR Code</button>
+    </div>
+
+    <div class="qr-info">
+      <h3>Share With<br/>Your Class 📲</h3>
+      <p>Generate a QR code for any website URL and let your classmates and teacher scan it instantly to view this project. Perfect for presentations!</p>
+      <div class="qr-steps">
+        <div class="qr-step">
+          <div class="step-num">1</div>
+          <p>Enter the URL of your deployed website in the input above</p>
+        </div>
+        <div class="qr-step">
+          <div class="step-num">2</div>
+          <p>Click "Generate QR Code" to create a scannable QR</p>
+        </div>
+        <div class="qr-step">
+          <div class="step-num">3</div>
+          <p>Right-click the QR code and save it to print or display in your project</p>
+        </div>
+        <div class="qr-step">
+          <div class="step-num">4</div>
+          <p>Your teacher or classmates scan it with any phone camera to open the site instantly</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JobsRelatedToComputerScience</div>
+  <div class="footer-info">
+    Class 11 CS Project · India · 2025–26<br/>
+    Made with AI assistance · Claude by Anthropic
+  </div>
+  <div style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace">
+    All careers. One guide. 🇮🇳
+  </div>
+</footer>
+
+<!-- JOB DETAIL MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+  // ── Custom Cursor ──────────────────────────────────────────────
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('button, a, .job-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '52px'; ring.style.height = '52px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // ── Scroll Reveal ─────────────────────────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Job Filter ────────────────────────────────────────────────
+  function filterJobs(tag, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.job-card').forEach(card => {
+      card.style.display = (tag === 'all' || card.dataset.tag === tag) ? '' : 'none';
+    });
+  }
+
+  // ── Job Modal Data ────────────────────────────────────────────
+  const jobs = {
+    software: {
+      title: 'Software Developer', role: 'Most Popular CS Career in India',
+      desc: 'Software developers design, write, test, and maintain the code that powers every app, website, and system you use daily. In India, this is the most common and highest-volume job in IT. You can specialise in Frontend (what users see), Backend (servers and databases), Full Stack (both), or Mobile apps (Android/iOS). Major companies like TCS, Infosys, Wipro, Google, Amazon, and thousands of startups are always hiring. The path: B.Tech CS or BCA → internship → junior developer → senior engineer → tech lead.',
+      salary: '₹4 – 25 LPA', salaryNote: 'Freshers: ₹3–8 LPA | Senior: ₹20–40 LPA | FAANG: ₹60L+',
+      skills: ['Python', 'JavaScript', 'Java', 'C++', 'React', 'Node.js', 'SQL', 'Git', 'REST APIs', 'DSA']
+    },
+    data: {
+      title: 'Data Scientist / AI Engineer', role: 'Fastest Growing, Highest Paying',
+      desc: 'Data Scientists and AI Engineers work with massive datasets to find patterns, build predictive models, and develop intelligent systems. This field powers everything from Netflix recommendations to self-driving cars to ChatGPT. In India, AI engineers are among the highest-paid professionals. Entry requires strong maths (statistics, linear algebra) and Python. NASSCOM estimates India will need 2 million AI professionals by 2025.',
+      salary: '₹8 – 35 LPA', salaryNote: 'Freshers: ₹6–12 LPA | ML Engineers: ₹15–35 LPA | AI Research: ₹40L+',
+      skills: ['Python', 'TensorFlow', 'PyTorch', 'Pandas', 'NumPy', 'Statistics', 'Machine Learning', 'SQL', 'Tableau', 'NLP']
+    },
+    cyber: {
+      title: 'Cybersecurity Expert', role: 'Critical Demand — 3M attacks/day in India',
+      desc: 'Cybersecurity professionals protect companies and governments from hackers, data theft, ransomware, and digital espionage. As India goes digital — UPI, Aadhaar, ONDC — the need to protect these systems is enormous. Ethical hackers (penetration testers) are legally paid to try to hack systems so vulnerabilities can be fixed. This is one of the most exciting careers in CS — you are the last line of defence.',
+      salary: '₹5 – 25 LPA', salaryNote: 'SOC Analyst: ₹4–12 LPA | Ethical Hacker: ₹8–20 LPA | CISO: ₹50L+',
+      skills: ['Networking', 'Linux', 'Kali Linux', 'Python', 'Metasploit', 'SIEM', 'Cryptography', 'CEH', 'CISSP', 'Firewalls']
+    },
+    cloud: {
+      title: 'Cloud & DevOps Engineer', role: 'Infrastructure of the Modern Internet',
+      desc: 'Cloud engineers build and manage the servers, storage, and networks on platforms like Amazon Web Services (AWS), Google Cloud Platform (GCP), and Microsoft Azure. DevOps engineers automate the process of building and deploying software so companies can release updates in minutes instead of months. With every business moving to the cloud, these skills are in massive demand globally. AWS certifications alone can double your starting salary.',
+      salary: '₹6 – 30 LPA', salaryNote: 'Cloud Analyst: ₹5–10 LPA | DevOps: ₹8–22 LPA | Architect: ₹25–45 LPA',
+      skills: ['AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'Linux', 'Jenkins', 'Python', 'Bash']
+    },
+    game: {
+      title: 'Game Developer / AR & VR', role: 'India Gaming Market = ₹23,000 Crore',
+      desc: "India's gaming industry is exploding. With over 500 million gamers and growing mobile game revenues, game development is now a serious career path. You'll use engines like Unity (with C#) or Unreal Engine (with C++) to create games, simulations, and interactive experiences. AR/VR developers build augmented and virtual reality applications used in education, training, healthcare, and entertainment. Nazara Games, nCore, and global companies like Ubisoft have India offices.",
+      salary: '₹3 – 18 LPA', salaryNote: 'Junior Dev: ₹3–6 LPA | Mid: ₹8–15 LPA | Senior / Lead: ₹18–30 LPA',
+      skills: ['Unity', 'C#', 'Unreal Engine', 'C++', 'ARKit', 'ARCore', '3D Modelling', 'Blender', 'Physics', 'Shaders']
+    },
+    uiux: {
+      title: 'UI/UX Designer', role: 'Where Creativity Meets Computer Science',
+      desc: "UI (User Interface) designers create the visual design of apps and websites — layouts, colors, icons, and typography. UX (User Experience) designers focus on making those products easy and enjoyable to use through research, wireframing, and user testing. This is the perfect career for students who love both art and technology. Every app you use — Swiggy, Instagram, Google Maps — has teams of UI/UX designers behind it. India's product design community is rapidly growing.",
+      salary: '₹4 – 22 LPA', salaryNote: 'Junior: ₹3–7 LPA | Product Designer: ₹10–22 LPA | Senior: ₹20–35 LPA',
+      skills: ['Figma', 'Adobe XD', 'Sketch', 'CSS', 'HTML', 'User Research', 'Wireframing', 'Prototyping', 'Usability Testing', 'Design Systems']
+    },
+    blockchain: {
+      title: 'Blockchain Developer', role: 'High Pay, Niche, Future-Proof',
+      desc: 'Blockchain developers build decentralised systems that do not rely on a central authority like a bank. They write smart contracts (programs that run automatically when conditions are met) on platforms like Ethereum. Blockchain is used in cryptocurrency, supply chain tracking, digital identity verification, and banking. While still a niche field, blockchain developers command some of the highest salaries in tech globally. India has a growing blockchain startup ecosystem.',
+      salary: '₹8 – 40 LPA', salaryNote: 'Junior: ₹5–10 LPA | Mid: ₹12–25 LPA | Senior Solidity Dev: ₹35–60 LPA',
+      skills: ['Solidity', 'Web3.js', 'Ethereum', 'Hyperledger', 'Cryptography', 'JavaScript', 'Node.js', 'Smart Contracts', 'DeFi', 'NFT Dev']
+    },
+    database: {
+      title: 'Database Administrator', role: 'The Backbone of Every Organisation',
+      desc: "Database Administrators (DBAs) design, implement, and maintain the databases that store all of a company's critical information — customer data, financial records, inventory, and more. Every hospital, bank, school, government agency, and e-commerce platform needs a DBA. It is a stable, always-in-demand career. DBAs work with SQL databases (MySQL, PostgreSQL, Oracle) and increasingly with NoSQL databases (MongoDB, Cassandra) for big data applications.",
+      salary: '₹4 – 20 LPA', salaryNote: 'Junior DBA: ₹3–7 LPA | Mid: ₹8–15 LPA | Senior / Architect: ₹18–25 LPA',
+      skills: ['MySQL', 'PostgreSQL', 'Oracle', 'MongoDB', 'SQL Server', 'Redis', 'Backup & Recovery', 'Performance Tuning', 'Linux', 'Python']
+    }
+  };
+
+  function openModal(key) {
+    const j = jobs[key]; if (!j) return;
+    document.getElementById('modal-content').innerHTML = `
+      <h2>${j.title}</h2>
+      <div class="modal-role">${j.role}</div>
+      <div class="modal-body">${j.desc}</div>
+      <div class="modal-salary">
+        ${j.salary}
+        <small>${j.salaryNote}</small>
+      </div>
+      <div class="modal-skills-full">
+        ${j.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+      </div>
+    `;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
+
+  // ── QR Generator ──────────────────────────────────────────────
+  let qrInstance = null;
+
+  function generateQR() {
+    const url = document.getElementById('qr-url-input').value.trim();
+    if (!url) { alert('Please enter a URL first!'); return; }
+    const container = document.getElementById('qrcode');
+    container.innerHTML = '';
+    qrInstance = new QRCode(container, {
+      text: url,
+      width: 200, height: 200,
+      colorDark: '#0a0a0f',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+
+  // Generate a sample QR on load with a placeholder
+  window.addEventListener('load', () => {
+    const input = document.getElementById('qr-url-input');
+    input.value = window.location.href;
+    generateQR();
+  });
+
+  // ── Copy Prompt ───────────────────────────────────────────────
+  function copyPrompt() {
+    const text = `I am a Class 11 student in India who has chosen Computer Science. List all the major career paths I can take after completing my education. For each career, include: the job role name, skills required, average salary in India, and which companies hire for this role. Format it as a simple table.`;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-prompt-btn');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy This Prompt', 2000);
+    });
+  }
+</script>
+</body>
+</html>
